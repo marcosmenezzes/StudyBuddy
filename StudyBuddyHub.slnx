@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="StudyBuddyHub.Domain/StudyBuddyHub.Domain.csproj" />
+  <Project Path="StudyBuddyHub.Infra.Data/StudyBuddyHub.Infra.Data.csproj" />
+  <Project Path="StudyBuddyHub.WebApi/StudyBuddyHub.WebApi.csproj" />
+</Solution>
