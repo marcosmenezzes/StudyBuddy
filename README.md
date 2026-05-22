@@ -1,27 +1,31 @@
-# StudyBuddyHub
+# 📚 StudyBuddyHub
 
-O StudyBuddyHub nasceu com um objetivo simples: concentrar em um unico sistema o essencial para organizar rotina, estudos e compromissos. A ideia do projeto e ajudar minha namorada a ter um lugar unico para acompanhar materias, tarefas, resumos, revisoes e eventos sem depender de varias ferramentas separadas.
+StudyBuddyHub was created with a simple goal: to bring together everything needed to organize study routines, academic tasks, and daily commitments into a single platform. The idea behind the project is to help my girlfriend have one centralized place to manage subjects, tasks, summaries, reviews, and events without depending on multiple separate tools.
 
-O frontend foi construido com Lovable e evoluido localmente com React. O backend foi desenvolvido em .NET com Web API, Entity Framework Core, SQL Server, autenticacao JWT e suporte a geracao de material de estudo com IA.
+The frontend was initially built with Lovable and later evolved locally using React. The backend was developed with .NET Web API, Entity Framework Core, SQL Server, JWT authentication, and AI-powered study material generation support.
 
-## Visao geral
+---
 
-O sistema reune os recursos basicos de organizacao academica em uma unica aplicacao:
+## 📖 Overview
 
-- dashboard com resumo do ambiente
-- cadastro e acompanhamento de materias
-- gerenciamento de tarefas por materia
-- calendario de provas, aulas e compromissos
-- criacao e edicao de resumos
-- decks de flashcards para revisao
-- geracao assistida por IA de flashcards e perguntas de estudo a partir de um resumo
-- autenticacao com login e areas protegidas
+The system combines essential academic organization tools into a single application:
 
-## Stack
+- dashboard with a quick overview of the environment
+- subject management and tracking
+- task management by subject
+- calendar for exams, classes, and events
+- summary creation and editing
+- flashcard decks for review
+- AI-assisted flashcard and study question generation based on summaries
+- authentication with protected frontend and backend routes
+
+---
+
+## 🛠️ Stack
 
 ### Frontend
 
-- Lovable como base de geracao inicial da interface
+- Lovable as the initial interface generation base
 - React 18
 - TypeScript
 - Vite
@@ -38,83 +42,101 @@ O sistema reune os recursos basicos de organizacao academica em uma unica aplica
 - Entity Framework Core
 - SQL Server
 - Swagger
-- Integracao com Ollama e provider remoto para IA
+- Integration with Ollama and remote AI providers
 
-## Estrutura do repositorio
+---
+
+## 📁 Repository Structure
 
 ```text
-StudyBuddyHub.Domain/       Regras de dominio e entidades
-StudyBuddyHub.Infra.Data/   Contexto, mapeamentos, migrations e repositorios
-StudyBuddyHub.WebApi/       API, autenticacao, seeds, configuracoes e servicos
-StudyBuddyHub.Front/        Aplicacao frontend feita com Lovable + React
+StudyBuddyHub.Domain/       Domain rules and entities
+StudyBuddyHub.Infra.Data/   Context, mappings, migrations, and repositories
+StudyBuddyHub.WebApi/       API, authentication, seeds, configurations, and services
+StudyBuddyHub.Front/        Frontend application built with Lovable + React
 ```
 
-## Funcionalidades principais
+---
+
+## 🚀 Main Features
 
 ### 1. Dashboard
 
-Tela inicial com visao rapida de:
+Home screen with a quick overview of:
 
-- materias ativas
-- tarefas concluidas e pendentes
-- quantidade de resumos
-- proximos eventos
+- active subjects
+- completed and pending tasks
+- number of summaries
+- upcoming events
 
-### 2. Materias
+---
 
-Cada materia pode conter:
+### 2. Subjects
 
-- nome
-- periodo
+Each subject can contain:
+
+- name
+- semester/period
 - professor
-- descricao
-- cor de identificacao
+- description
+- identification color
 
-### 3. Tarefas
+---
 
-Permite organizar estudos com:
+### 3. Tasks
 
-- titulo e descricao
-- data limite
-- prioridade
-- tipo de tarefa
-- marcacao de concluida
+Allows study organization with:
 
-### 4. Resumos
+- title and description
+- due date
+- priority
+- task type
+- completion tracking
 
-Os resumos sao o centro do fluxo de estudo:
+---
 
-- vinculados a uma materia
-- com titulo, resumo curto, conteudo completo, tags e template
-- usados como base para gerar material complementar com IA
+### 4. Summaries
 
-### 5. Flashcards e perguntas de estudo
+Summaries are the core of the study workflow:
 
-A partir de um resumo, a API pode:
+- linked to a subject
+- includes title, short summary, full content, tags, and template
+- used as a base for AI-generated complementary study material
 
-- gerar um deck automaticamente
-- criar flashcards de revisao
-- montar perguntas sugeridas de estudo
-- criar uma tarefa de estudo relacionada ao resumo
+---
 
-Esse fluxo foi pensado para transformar conteudo escrito em revisao pratica com menos trabalho manual.
+### 5. Flashcards and Study Questions
 
-### 6. Calendario
+Based on a summary, the API can:
 
-Permite registrar eventos como:
+- automatically generate a deck
+- create review flashcards
+- generate suggested study questions
+- create a related study task
 
-- provas
-- aulas
-- entregas
-- compromissos academicos
+This workflow was designed to transform written content into practical review material with minimal manual effort.
 
-### 7. Autenticacao
+---
 
-O sistema possui login com JWT e rotas protegidas no frontend e no backend.
+### 6. Calendar
 
-## Endpoints principais da API
+Allows users to register events such as:
 
-Rotas disponiveis na Web API:
+- exams
+- classes
+- assignments
+- academic commitments
+
+---
+
+### 7. Authentication
+
+The system includes JWT-based authentication with protected routes on both frontend and backend.
+
+---
+
+## 🔌 Main API Endpoints
+
+Available routes in the Web API:
 
 - `POST /api/auth/login`
 - `GET|POST|PUT|DELETE /api/subjects`
@@ -125,50 +147,54 @@ Rotas disponiveis na Web API:
 - `GET|POST|PUT|DELETE /api/decks`
 - `GET|POST|PUT|DELETE /api/flashcards`
 
-Swagger disponivel em:
+Swagger documentation available at:
 
 ```text
 /swagger
 ```
 
-## Como rodar localmente
+---
 
-### Requisitos
+## 💾 Running Locally
+
+### Requirements
 
 - .NET SDK
 - Node.js + npm
 - SQL Server
-- opcional: Ollama rodando localmente para a geracao por IA
+- Optional: Ollama running locally for AI generation
+
+---
 
 ### 1. Backend
 
-Entre na pasta da API:
+Navigate to the API folder:
 
 ```powershell
 cd StudyBuddyHub.WebApi
 ```
 
-Configure o `appsettings.json` ou `appsettings.Development.json` com:
+Configure `appsettings.json` or `appsettings.Development.json` with:
 
-- string de conexao do SQL Server
-- configuracao JWT
-- configuracao opcional do usuario admin seed
-- configuracao do Ollama ou provider remoto
+- SQL Server connection string
+- JWT configuration
+- optional admin seed configuration
+- Ollama or remote provider configuration
 
-Execute a API:
+Run the API:
 
 ```powershell
 dotnet run
 ```
 
-Ao subir, a aplicacao:
+When the application starts, it will:
 
-- aplica migrations automaticamente
-- cria roles padrao
-- cria um usuario administrador seed somente se a senha estiver configurada
-- popula dados iniciais se o banco estiver vazio
+- automatically apply migrations
+- create default roles
+- create a seed administrator user only if the password is configured
+- populate initial data if the database is empty
 
-Exemplo de configuracao:
+Example configuration:
 
 ```json
 {
@@ -182,70 +208,80 @@ Exemplo de configuracao:
   },
   "SeedAdmin": {
     "Email": "admin@studybuddyhub.local",
-    "FullName": "Administrador Padrao"
+    "FullName": "Default Administrator"
   }
 }
 ```
 
-Para criar o admin seed, configure a senha fora do `appsettings.json` versionado, por exemplo em `appsettings.Development.json`:
+To create the seed admin user, configure the password outside the versioned `appsettings.json`, for example in `appsettings.Development.json`:
 
 ```json
 {
   "SeedAdmin": {
-    "Password": "SuaSenhaForteAqui"
+    "Password": "YourStrongPasswordHere"
   }
 }
 ```
 
+---
+
 ### 2. Frontend
 
-Entre na pasta do frontend:
+Navigate to the frontend folder:
 
 ```powershell
 cd StudyBuddyHub.Front
 npm install
 ```
 
-Se necessario, defina a URL da API:
+If necessary, define the API URL:
 
 ```powershell
 $env:VITE_API_BASE_URL="https://localhost:xxxx"
 ```
 
-Inicie o frontend:
+Start the frontend:
 
 ```powershell
 npm run dev
 ```
 
-## IA no projeto
+---
 
-O StudyBuddyHub possui uma camada de geracao de material de estudo que pode trabalhar com:
+## 🤖 AI Features
 
-- Ollama local
-- provider remoto
-- modo hibrido
+StudyBuddyHub includes a study material generation layer that can work with:
 
-O objetivo dessa parte e transformar um resumo em material mais acionavel, como revisoes curtas, flashcards e perguntas guiadas.
+- local Ollama
+- remote providers
+- hybrid mode
 
-## Observacoes importantes
+The goal of this module is to transform summaries into more actionable study material, such as short reviews, flashcards, and guided study questions.
 
-- o frontend atual foi iniciado com Lovable, mas hoje faz parte da arquitetura do projeto como aplicacao React independente
-- o backend concentra autenticacao, persistencia e regras principais
-- antes de publicar o projeto, revise credenciais e segredos de `appsettings`
-- nao suba credenciais reais de banco, JWT ou usuario administrador para o repositorio
-- arquivos gerados como `bin`, `obj`, `node_modules`, `dist` e `.codex-build` nao devem ser versionados
+---
 
-## Proximo passo natural do projeto
+## ⚠️ Important Notes
 
-Algumas evolucoes que combinam com a proposta:
+- the current frontend was initially generated with Lovable, but it is now part of the project architecture as an independent React application
+- the backend centralizes authentication, persistence, and core business rules
+- before deploying the project, review credentials and secrets stored in `appsettings`
+- never upload real database credentials, JWT secrets, or administrator accounts to the repository
+- generated folders such as `bin`, `obj`, `node_modules`, `dist`, and `.codex-build` should not be versioned
 
-- multiusuario com dados isolados por conta
-- notificacoes de tarefas e eventos
-- repeticao espacada para flashcards
-- busca global mais forte por materia, resumo e tarefa
-- deploy integrado do frontend e backend
+---
 
-## Motivacao
+## 🔮 Natural Next Steps
 
-Mais do que um sistema de estudos, este projeto e uma tentativa de simplificar a rotina de quem precisa dar conta de varias frentes ao mesmo tempo. A proposta do StudyBuddyHub e ser um hub unico, pratico e pessoal para organizar o que importa.
+Some improvements that fit the project vision:
+
+- multi-user support with isolated account data
+- task and event notifications
+- spaced repetition for flashcards
+- stronger global search across subjects, summaries, and tasks
+- integrated frontend and backend deployment
+
+---
+
+## ❤️ Motivation
+
+More than just a study system, this project is an attempt to simplify the routine of someone who needs to manage multiple responsibilities at the same time. The purpose of StudyBuddyHub is to be a single, practical, and personal hub for organizing what truly matters.
